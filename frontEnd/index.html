@@ -22,10 +22,12 @@
     <div class="panel">
         <div class="controls">
             <div>
-                <label>Target Process (EXE)</label><br>
-                <input list="process-list" id="exe-name" placeholder="Type to search..." style="width:220px">
-                <datalist id="process-list">
-                    </datalist>
+                <label>TARGET PROCESS (EXE)</label>
+                <div style="display: flex; gap: 5px;">
+                    <input list="process-list" id="exe-name" placeholder="Search...">
+                    <button type="button" id="btn-refresh" style="padding: 0 10px; background: #444; color: white;">🔄</button>
+                </div>
+                <datalist id="process-list"></datalist>
             </div>
             <div><label>Interval (s)</label><br><input type="number" id="interval" value="1"></div>
             <div><label>Trend Aggregation (count) </label><br><input type="number" id="trend-limit" value="3"></div>

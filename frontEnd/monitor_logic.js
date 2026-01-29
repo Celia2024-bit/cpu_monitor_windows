@@ -160,5 +160,12 @@ document.getElementById('btn-stop').onclick = () => {
     if(trChart) { trChart.dispose(); trChart = null; }
 };
 
+document.getElementById('btn-refresh').onclick = async () => {
+    const btn = document.getElementById('btn-refresh');
+    btn.innerText = "⏳"; // 变成等待图标
+    await refreshProcessList(); // 重新请求后端
+    btn.innerText = "🔄"; // 恢复
+};
+
 // 页面加载只连 WebSocket，不画图
 connect();

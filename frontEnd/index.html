@@ -21,7 +21,12 @@
 <body>
     <div class="panel">
         <div class="controls">
-            <div><label>Target Process (EXE)</label><br><input type="text" id="exe-name" value="WorkspaceTests.exe" style="width:150px"></div>
+            <div>
+                <label>Target Process (EXE)</label><br>
+                <input list="process-list" id="exe-name" placeholder="Type to search..." style="width:220px">
+                <datalist id="process-list">
+                    </datalist>
+            </div>
             <div><label>Interval (s)</label><br><input type="number" id="interval" value="1"></div>
             <div><label>Trend Aggregation (count) </label><br><input type="number" id="trend-limit" value="3"></div>
             <div><label>Display Window (min))</label><br><input type="number" id="window-min" value="2"></div>

@@ -5,12 +5,23 @@ import subprocess
 import shutil
 from datetime import datetime
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+import psutil
 
 # 导入你定义的常量
 import constants as C
 
 app = FastAPI()
+
+# 添加以下 CORS 配置
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # 生产环境建议指定 ["http://localhost:7070"]
+    allow_credentials=True,
+    allow_methods=["*"],  # 允许所有请求方法 (GET, POST 等)
+    allow_headers=["*"],  # 允许所有请求头
+)
 
 # --- 监控管理器：负责控制 run_monitor.py ---
 class MonitorManager:
@@ -87,6 +98,12 @@ class MonitorManager:
 
 # 实例化管理器
 manager = MonitorManager()
+
+@app.get("/processes")
+async def get_processes():
+    # Get all unique running .exe names, sorted alphabetically
+    processes = sorted(list(set([p.info['name'] for p in psutil.process_iter(['name']) if p.info['name']])))
+    return {"processes": processes}
 
 # --- WebSocket 逻辑 ---
 @app.websocket("/ws")

@@ -3,6 +3,18 @@ let rtChart = null, trChart = null;
 let rtData = { times: [], mem: [], hnd: [] };
 let trData = { times: [], mem: [], hnd: [] };
 
+
+window.onload = async () => {
+    // 1. 立即获取进程列表
+    await refreshProcessList(); 
+
+    // 4. 小优化：当用户点击输入框时，自动刷新一次列表，确保能选到刚打开的程序
+    const input = document.getElementById('exe-name');
+    if (input) {
+        input.onfocus = refreshProcessList;
+    }
+};
+
 // 1. 彻底的图表创建函数
 function createCharts() {
     // 如果已经存在，先销毁，防止 coordinateSystem 冲突
@@ -96,6 +108,28 @@ function updateTR(data) {
             { name: 'Handles', data: trData.hnd }
         ]
     });
+}
+
+async function refreshProcessList() {
+    try {
+        const response = await fetch('http://localhost:8080/processes');
+        if (!response.ok) throw new Error('Network response was not ok');
+        
+        const data = await response.json();
+        const listContainer = document.getElementById('process-list');
+        
+        if (listContainer && data.processes) {
+            listContainer.innerHTML = ''; // 先清空旧的列表
+            data.processes.forEach(proc => {
+                const option = document.createElement('option');
+                option.value = proc; // 将进程名赋给 option
+                listContainer.appendChild(option);
+            });
+            console.log("Process list updated.");
+        }
+    } catch (err) {
+        console.error("Failed to fetch processes:", err);
+    }
 }
 
 // 3. 按钮逻辑

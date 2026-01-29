@@ -4,6 +4,7 @@ import csv
 import os
 from datetime import datetime
 import constants as C
+import platform
 
 def get_process_by_name(process_name):
     """Find a running process by its executable name."""
@@ -55,7 +56,10 @@ def start_performance_monitor(exe_name, raw_csv, trend_csv, interval_sec=1, tren
             threads = process.num_threads()
 
             # 4. Handle Count (Windows Specific)
-            handles = process.num_handles()
+            if platform.system() == "Windows":
+                handles = process.num_handles()
+            else:
+                handles = process.num_fds()
 
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
